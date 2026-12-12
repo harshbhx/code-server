@@ -278,13 +278,7 @@ export async function isCookieValid({
   let isValid = false
   switch (passwordMethod) {
     case "PLAIN_TEXT":
-      try {
-        isValid = await isHashMatch(passwordFromArgs, cookieKey)
-      } catch {
-        // The cookie is client-controlled, so a value that looks like a hash
-        // but is malformed makes argon2 throw. That is just an invalid cookie.
-        isValid = false
-      }
+      isValid = await isHashMatch(passwordFromArgs, cookieKey)
       break
     case "ARGON2":
     case "SHA256":
